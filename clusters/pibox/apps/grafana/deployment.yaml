@@ -38,6 +38,37 @@ spec:
           env:
             - name: GF_PATHS_CONFIG
               value: /etc/grafana/grafana.ini
+            - name: GF_SERVER_ROOT_URL
+              value: https://grafana.paas.lsedlar.cz
+            - name: GF_AUTH_GENERIC_OAUTH_ENABLED
+              value: "true"
+            - name: GF_AUTH_GENERIC_OAUTH_NAME
+              value: Rauthy
+            - name: GF_AUTH_GENERIC_OAUTH_CLIENT_ID
+              value: grafana
+            - name: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-oidc-secret
+                  key: GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET
+            - name: GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP
+              value: "true"
+            - name: GF_AUTH_GENERIC_OAUTH_AUTH_URL
+              value: https://sso.paas.lsedlar.cz/auth/v1/oidc/authorize
+            - name: GF_AUTH_GENERIC_OAUTH_TOKEN_URL
+              value: https://sso.paas.lsedlar.cz/auth/v1/oidc/token
+            - name: GF_AUTH_GENERIC_OAUTH_API_URL
+              value: https://sso.paas.lsedlar.cz/auth/v1/oidc/userinfo
+            - name: GF_AUTH_GENERIC_OAUTH_SCOPES
+              value: openid profile email
+            - name: GF_AUTH_GENERIC_OAUTH_USE_PKCE
+              value: "true"
+            - name: GF_AUTH_GENERIC_OAUTH_VALIDATE_ID_TOKEN
+              value: "true"
+            - name: GF_AUTH_GENERIC_OAUTH_JWK_SET_URL
+              value: https://sso.paas.lsedlar.cz/auth/v1/oidc/certs
+            - name: GF_AUTH_GENERIC_OAUTH_SKIP_ORG_ROLE_SYNC
+              value: "true"
             - name: GF_SECURITY_SECRET_KEY
               valueFrom:
                 secretKeyRef:
