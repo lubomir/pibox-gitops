@@ -15,7 +15,7 @@ spec:
             fsGroup: 1000
           containers:
           - name: downsample
-            image: docker.io/lsedlar/weather-station-receiver:2.1.7@sha256:eaadef18fc4c071bd0680a75bc77f86f7afd0decec9ac92c52693bdd6c3a0615
+            image: docker.io/lsedlar/weather-station-receiver:2.1.8@sha256:3cd5b9c74653f57f6c35f9842ef2b51143d2549bfdf426db78da268cb05a83b6
             imagePullPolicy: IfNotPresent
             securityContext:
               runAsNonRoot: true
