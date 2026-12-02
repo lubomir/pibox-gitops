@@ -77,7 +77,7 @@ spec:
             secretKeyRef:
               key: deviceIP
               name: weather-station-secret
-        image: docker.io/lsedlar/weather-station-receiver:2.1.8@sha256:3cd5b9c74653f57f6c35f9842ef2b51143d2549bfdf426db78da268cb05a83b6
+        image: docker.io/lsedlar/weather-station-receiver:2.1.11@sha256:63343f959f8b39be0a3d606999d59f6949e4e138481a20bfe85cae3447a140aa
         imagePullPolicy: IfNotPresent
         name: receiver
         securityContext:
