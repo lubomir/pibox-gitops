@@ -6,6 +6,7 @@ metadata:
   namespace: kube-system
 data:
   local-hairpin.override: |
+    rewrite name exact argocd.paas.lsedlar.cz my-traefik.traefik.svc.cluster.local
     rewrite name exact git.paas.lsedlar.cz my-traefik.traefik.svc.cluster.local
     rewrite name exact grafana.paas.lsedlar.cz my-traefik.traefik.svc.cluster.local
     rewrite name exact sso.paas.lsedlar.cz my-traefik.traefik.svc.cluster.local

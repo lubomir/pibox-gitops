@@ -1,7 +1,13 @@
 # Accessing ArgoCD
 
+Use <https://argocd.paas.lsedlar.cz> and sign in with Rauthy SSO.
+
+For break-glass access, port-forward the plain HTTP port (the server runs with
+`server.insecure: "true"` because Traefik terminates TLS):
+
 ```bash
-kubectl port-forward svc/argocd-server -n argocd 8080:443
+kubectl port-forward svc/argocd-server -n argocd 8080:80
+# then open http://localhost:8080
 ```
 
 # Bootstrapping a new cluster

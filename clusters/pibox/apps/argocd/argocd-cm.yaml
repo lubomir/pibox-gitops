@@ -1,0 +1,20 @@
+---
+# Only the keys we manage are listed here. The application uses ServerSideApply,
+# so the installer-provided keys already in argocd-cm are left untouched.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd-cm
+    app.kubernetes.io/part-of: argocd
+data:
+  url: https://argocd.paas.lsedlar.cz
+  oidc.config: |
+    name: Rauthy
+    issuer: https://sso.paas.lsedlar.cz/auth/v1/
+    clientID: argocd
+    clientSecret: $argocd-oidc-secret:oidc.rauthy.clientSecret
+    requestedScopes: ["openid", "profile", "email", "groups"]
+    requestedIDTokenClaims: {"groups": {"essential": true}}
