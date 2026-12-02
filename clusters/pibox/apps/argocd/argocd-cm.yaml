@@ -16,5 +16,7 @@ data:
     issuer: https://sso.paas.lsedlar.cz/auth/v1/
     clientID: argocd
     clientSecret: $argocd-oidc-secret:oidc.rauthy.clientSecret
+    # Rauthy requires PKCE for this client; ArgoCD must send code_challenge.
+    enablePKCEAuthentication: true
     requestedScopes: ["openid", "profile", "email", "groups"]
     requestedIDTokenClaims: {"groups": {"essential": true}}
