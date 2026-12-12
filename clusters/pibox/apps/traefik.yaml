@@ -21,7 +21,7 @@ spec:
             plugins:
               fail2ban:
                 moduleName: github.com/tomMoulard/fail2ban
-                version: v0.11.0
+                version: v0.11.1
           providers:
             kubernetesIngress:
               allowExternalNameServices: true
