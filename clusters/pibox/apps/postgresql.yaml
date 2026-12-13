@@ -14,7 +14,7 @@ spec:
 
     - repoURL: https://charts.bitnami.com/bitnami
       chart: postgresql
-      targetRevision: 18.12.33
+      targetRevision: 18.12.34
       helm:
         values: |
           auth:
