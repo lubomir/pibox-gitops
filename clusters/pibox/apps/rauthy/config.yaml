@@ -23,7 +23,10 @@ data:
     hiqlite = false
 
     [email]
-    smtp_url = "smtp.gmail.com"
+    smtp_url = "smtp-relay.smtp-relay.svc.cluster.local"
+    smtp_port = 25
+    smtp_tls_mode = "danger-insecure"
+    smtp_from = "Rauthy <lubomir.sedlar+rauthy@gmail.com>"
 
     [webauthn]
     rp_id = "sso.paas.lsedlar.cz"

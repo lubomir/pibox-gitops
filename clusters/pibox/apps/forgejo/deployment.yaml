@@ -103,26 +103,13 @@ spec:
             - name: FORGEJO__mailer__ENABLED
               value: "true"
             - name: FORGEJO__mailer__PROTOCOL
-              value: smtps
+              value: smtp
             - name: FORGEJO__mailer__SMTP_ADDR
-              value: smtp.gmail.com
+              value: smtp-relay.smtp-relay.svc.cluster.local
             - name: FORGEJO__mailer__SMTP_PORT
-              value: "465"
+              value: "25"
             - name: FORGEJO__mailer__FROM
-              valueFrom:
-                secretKeyRef:
-                  key: SMTP_USER
-                  name: forgejo-secrets
-            - name: FORGEJO__mailer__USER
-              valueFrom:
-                secretKeyRef:
-                  key: SMTP_USER
-                  name: forgejo-secrets
-            - name: FORGEJO__mailer__PASSWD
-              valueFrom:
-                secretKeyRef:
-                  key: SMTP_PASSWORD
-                  name: forgejo-secrets
+              value: lubomir.sedlar+forgejo@gmail.com
           livenessProbe:
             httpGet:
               path: /api/healthz
