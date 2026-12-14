@@ -10,11 +10,9 @@ metadata:
     app.kubernetes.io/part-of: argocd
 data:
   service.email: |
-    host: smtp.gmail.com
-    port: 587
+    host: smtp-relay.smtp-relay.svc.cluster.local
+    port: 25
     from: ArgoCD <lubomir.sedlar+argocd@gmail.com>
-    username: $email-username
-    password: $email-password
   template.app-sync-failed: |
     email:
       subject: Failed to sync application {{.app.metadata.name}}

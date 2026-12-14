@@ -77,21 +77,11 @@ spec:
             - name: GF_SMTP_ENABLED
               value: "true"
             - name: GF_SMTP_HOST
-              value: smtp.gmail.com:587
-            - name: GF_SMTP_USER
-              valueFrom:
-                secretKeyRef:
-                  name: grafana-smtp-secret
-                  key: SMTP_USER
-            - name: GF_SMTP_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: grafana-smtp-secret
-                  key: SMTP_PASSWORD
+              value: smtp-relay.smtp-relay.svc.cluster.local:25
             - name: GF_SMTP_FROM_ADDRESS
               value: lubomir.sedlar+grafana@gmail.com
-            - name: GF_SMTP_SKIP_VERIFY
-              value: "true"
+            - name: GF_SMTP_STARTTLS_POLICY
+              value: "NoStartTLS"
           volumeMounts:
             - name: grafana-pv
               mountPath: /var/lib/grafana
