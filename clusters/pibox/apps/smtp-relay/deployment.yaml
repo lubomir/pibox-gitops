@@ -1,0 +1,78 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smtp-relay
+  namespace: smtp-relay
+  annotations:
+    ignore-check.kube-linter.io/run-as-non-root: "boky/postfix entrypoint requires root to configure and start postfix"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smtp-relay
+  template:
+    metadata:
+      labels:
+        app: smtp-relay
+    spec:
+      containers:
+        - name: postfix
+          image: boky/postfix:v5.2.1-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: smtp
+              containerPort: 587
+          env:
+            - name: RELAYHOST
+              value: "[smtp.gmail.com]:587"
+            - name: RELAYHOST_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: smtp-relay-secret
+                  key: RELAYHOST_USERNAME
+            - name: RELAYHOST_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: smtp-relay-secret
+                  key: RELAYHOST_PASSWORD
+            - name: ALLOW_EMPTY_SENDER_DOMAINS
+              value: "true"
+            - name: POSTFIX_myhostname
+              value: smtp-relay.paas.lsedlar.cz
+          securityContext:
+            readOnlyRootFilesystem: true
+          readinessProbe:
+            tcpSocket:
+              port: 587
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 587
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          volumeMounts:
+            - name: spool
+              mountPath: /var/spool/postfix
+            - name: lib
+              mountPath: /var/lib/postfix
+            - name: run
+              mountPath: /run
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: spool
+          emptyDir: {}
+        - name: lib
+          emptyDir: {}
+        - name: run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
