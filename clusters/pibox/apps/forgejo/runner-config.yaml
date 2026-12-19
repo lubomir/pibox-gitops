@@ -23,7 +23,7 @@ data:
       fetch_interval: 2s
       report_interval: 1s
       labels:
-        - "docker:docker://docker.io/library/node:24.24.0-bookworm@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624"
+        - "docker:docker://docker.io/library/node:26.15.1-bookworm@sha256:7c3962174e5880a36b74e44dccae51732f84818f4223577994084ffbcb2dc9da"
     cache:
       enabled: true
       dir: /data/cache
