@@ -162,14 +162,14 @@
 
     - name: Install backup script
       ansible.builtin.copy:
-        src: pibox-backup.sh
+        src: files/pibox-backup.sh
         dest: /usr/local/bin/pibox-backup.sh
         owner: root
         mode: "0755"
 
     - name: Install systemd service
       ansible.builtin.copy:
-        src: pibox-backup.service
+        src: files/pibox-backup.service
         dest: /etc/systemd/system/pibox-backup.service
         owner: root
         mode: "0644"
@@ -177,7 +177,7 @@
 
     - name: Install failure notification service
       ansible.builtin.copy:
-        src: pibox-backup-failure-notify@.service
+        src: files/pibox-backup-failure-notify@.service
         dest: /etc/systemd/system/pibox-backup-failure-notify@.service
         owner: root
         mode: "0644"
@@ -185,7 +185,7 @@
 
     - name: Install systemd timer
       ansible.builtin.copy:
-        src: pibox-backup.timer
+        src: files/pibox-backup.timer
         dest: /etc/systemd/system/pibox-backup.timer
         owner: root
         mode: "0644"

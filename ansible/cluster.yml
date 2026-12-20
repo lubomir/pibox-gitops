@@ -1,0 +1,141 @@
+---
+- name: Deploy / upgrade k3s and ArgoCD
+  hosts: pibox
+  become: true
+  vars_files:
+    - versions.yml
+
+  vars:
+    k3s_config_path: /etc/rancher/k3s/config.yaml
+    argocd_install_url: "https://raw.githubusercontent.com/argoproj/argo-cd/{{ argocd_version }}/manifests/install.yaml"
+
+  handlers:
+    - name: Restart k3s
+      ansible.builtin.systemd:
+        name: k3s
+        state: restarted
+      when: k3s_install is not defined or not k3s_install.changed
+
+  tasks:
+    - name: Ensure k3s config directory exists
+      ansible.builtin.file:
+        path: /etc/rancher/k3s
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Configure k3s
+      ansible.builtin.copy:
+        dest: "{{ k3s_config_path }}"
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          cluster-cidr: "172.30.0.0/16"
+          service-cidr: "172.31.0.0/16"
+          disable:
+            - traefik
+          disable-network-policy: true
+      notify: Restart k3s
+
+    - name: Check installed k3s version
+      ansible.builtin.command:
+        cmd: k3s --version
+      register: k3s_version_check
+      changed_when: false
+      failed_when: false
+
+    - name: Determine installed k3s version
+      ansible.builtin.set_fact:
+        k3s_installed_version: "{{ (k3s_version_check.stdout | regex_search('v[0-9]+\\.[0-9]+\\.[0-9]+\\+k3s[0-9]+')) | default('', true) }}"
+
+    - name: Install / upgrade k3s
+      ansible.builtin.shell:
+        cmd: curl -sfL https://get.k3s.io | sh -
+      environment:
+        INSTALL_K3S_VERSION: "{{ k3s_version }}"
+      when: k3s_installed_version != k3s_version
+      register: k3s_install
+
+    - name: Ensure k3s service is enabled and running
+      ansible.builtin.systemd:
+        name: k3s
+        enabled: true
+        state: started
+
+    - name: Apply config changes before readiness check
+      ansible.builtin.meta: flush_handlers
+
+    - name: Wait for k3s node to be ready
+      ansible.builtin.command:
+        cmd: k3s kubectl wait --for=condition=Ready node --all --timeout=120s
+      register: k3s_ready
+      changed_when: false
+      retries: 10
+      delay: 6
+      until: k3s_ready.rc == 0
+
+    - name: Check argocd namespace
+      ansible.builtin.command:
+        cmd: k3s kubectl get namespace argocd
+      register: argocd_ns_check
+      changed_when: false
+      failed_when: false
+
+    - name: Create argocd namespace
+      ansible.builtin.command:
+        cmd: k3s kubectl create namespace argocd
+      when: argocd_ns_check.rc != 0
+
+    - name: Check installed ArgoCD version
+      ansible.builtin.command:
+        cmd: "k3s kubectl -n argocd get deploy argocd-server -o jsonpath={.spec.template.spec.containers[0].image}"
+      register: argocd_image_check
+      changed_when: false
+      failed_when: false
+
+    - name: Determine installed ArgoCD version
+      ansible.builtin.set_fact:
+        argocd_installed_version: "{{ (argocd_image_check.stdout | regex_search('v[0-9]+\\.[0-9]+\\.[0-9]+')) | default('', true) }}"
+
+    - name: Install / upgrade ArgoCD
+      ansible.builtin.command:
+        cmd: "k3s kubectl apply -n argocd -f {{ argocd_install_url }}"
+      when: argocd_installed_version != argocd_version
+
+    - name: Wait for ArgoCD server rollout
+      ansible.builtin.command:
+        cmd: k3s kubectl -n argocd rollout status deploy/argocd-server --timeout=300s
+      register: argocd_server_rollout
+      changed_when: false
+      retries: 10
+      delay: 6
+      until: argocd_server_rollout.rc == 0
+
+    - name: Wait for ArgoCD repo-server rollout
+      ansible.builtin.command:
+        cmd: k3s kubectl -n argocd rollout status deploy/argocd-repo-server --timeout=300s
+      register: argocd_repo_rollout
+      changed_when: false
+      retries: 10
+      delay: 6
+      until: argocd_repo_rollout.rc == 0
+
+    - name: Wait for ArgoCD application controller rollout
+      ansible.builtin.command:
+        cmd: k3s kubectl -n argocd rollout status statefulset/argocd-application-controller --timeout=300s
+      register: argocd_controller_rollout
+      changed_when: false
+      retries: 10
+      delay: 6
+      until: argocd_controller_rollout.rc == 0
+
+    - name: Wait for ArgoCD applicationset controller rollout
+      ansible.builtin.command:
+        cmd: k3s kubectl -n argocd rollout status deploy/argocd-applicationset-controller --timeout=300s
+      register: argocd_appset_rollout
+      changed_when: false
+      retries: 10
+      delay: 6
+      until: argocd_appset_rollout.rc == 0

@@ -12,9 +12,16 @@ kubectl port-forward svc/argocd-server -n argocd 8080:80
 
 # Bootstrapping a new cluster
 
-## 1. Install ArgoCD
+## 1. Install k3s and ArgoCD
 
-Follow the [ArgoCD installation docs](https://argo-cd.readthedocs.io/en/stable/getting_started/).
+From the `ansible/` directory:
+
+```bash
+ansible-playbook -i inventory.ini cluster.yml
+```
+
+Versions are pinned in `ansible/versions.yml` (bumped by Renovate). Re-running
+the playbook upgrades the cluster to the pinned versions.
 
 ## 2. Restore the Sealed Secrets signing key
 
