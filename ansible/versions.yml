@@ -2,4 +2,4 @@
 k3s_version: "v1.35.1+k3s1"
 
 # renovate: datasource=github-releases depName=argoproj/argo-cd packageName=argoproj/argo-cd
-argocd_version: "v3.3.6"
+argocd_version: "v3.6.7"
