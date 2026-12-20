@@ -1,5 +1,5 @@
 # renovate: datasource=github-releases depName=k3s-io/k3s packageName=k3s-io/k3s versioning=regex:^v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)\+k3s(?<build>\d+)$
-k3s_version: "v1.35.1+k3s1"
+k3s_version: "v1.36.8+k3s1"
 
 # renovate: datasource=github-releases depName=argoproj/argo-cd packageName=argoproj/argo-cd
 argocd_version: "v3.3.6"
