@@ -101,7 +101,7 @@
 
     - name: Install / upgrade ArgoCD
       ansible.builtin.command:
-        cmd: "k3s kubectl apply -n argocd -f {{ argocd_install_url }}"
+        cmd: "k3s kubectl apply -n argocd --server-side --force-conflicts -f {{ argocd_install_url }}"
       when: argocd_installed_version != argocd_version
 
     - name: Wait for ArgoCD server rollout
