@@ -26,7 +26,7 @@ spec:
             secretKeyRef:
               key: authToken
               name: weight-watcher-secret
-        image: docker.io/lsedlar/weight-watcher-rs:0.5.98@sha256:50bcc347bf5b15d82053e10990f6b9b91c7b2253b8fbe0af6628d7cdbe1c7ef5
+        image: docker.io/lsedlar/weight-watcher-rs:0.5.99@sha256:ed4fa19fda6c8c4e23fff1cb1845458c6cabd3faa169e65274dc613c7736a10d
         imagePullPolicy: IfNotPresent
         name: weight-watcher
         securityContext:
