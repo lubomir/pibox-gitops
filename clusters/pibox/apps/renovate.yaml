@@ -14,7 +14,7 @@ spec:
 
     - repoURL: ghcr.io/renovatebot/charts
       chart: renovate
-      targetRevision: 47.49.0
+      targetRevision: 47.55.2
       helm:
         values: |
           cronjob:
